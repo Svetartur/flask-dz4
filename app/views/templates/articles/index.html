@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card article-card shadow-sm p-3">
+            <h2 class="h4">Новая статья</h2>
+            <form method="post" action="{{ url_for('store') }}">
+                <label class="form-label">Заголовок</label>
+                <input class="form-control mb-3" name="title" required>
+                <label class="form-label">Текст</label>
+                <textarea class="form-control mb-3" name="text" rows="5" required></textarea>
+                <button class="btn btn-dark w-100">Добавить</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <h1 class="mb-3">Статьи о городе</h1>
+        {% for article in articles %}
+        <div class="card article-card shadow-sm p-4 mb-3">
+            <h2 class="h4">{{ article.title }}</h2>
+            <p class="mb-3">{{ article.text }}</p>
+            <form method="post" action="{{ url_for('delete', article_id=article.id) }}">
+                <button class="btn btn-outline-secondary btn-sm">Удалить</button>
+            </form>
+        </div>
+        {% else %}
+        <p>Статей пока нет.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
